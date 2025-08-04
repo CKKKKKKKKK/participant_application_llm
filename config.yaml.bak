@@ -1,0 +1,18 @@
+database:
+  host: xxx
+  database: xxx
+  user: xxx
+  password: xxx
+  port: xxx
+
+siliconflow:
+  api_key: xxx
+  model_name: xxx
+
+sjtu_glm:
+  api_key: xxx
+  model_name: xxx
+
+api:
+  host: xxx
+  port: xxx

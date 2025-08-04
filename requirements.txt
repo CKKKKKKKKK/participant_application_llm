@@ -1,0 +1,8 @@
+psycopg2-binary
+PyPDF2
+requests
+langchain
+langchain-community
+fastapi
+uvicorn
+pyyaml
