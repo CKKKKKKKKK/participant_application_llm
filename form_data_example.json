@@ -1,0 +1,21 @@
+{
+    "memberName": "北京中金科技有限公司",
+    "memberShortName": "中金科技",
+    "memberNameEn": "Beijing Zhongjin Technology Co., Ltd.",
+    "memberShortNameEn": "ZhongjinTech",
+    "memberType": "交易会员",
+    "clearingAgentName": "上海清算中心有限公司",
+    "contactAddress": "北京市朝阳区建国路88号中金大厦16层",
+    "contactPerson":
+    {
+        "name": "李雷",
+        "mobile": "13812345678",
+        "email": "lilei@example.com"
+    },
+    "companyIntroduction": "北京中金科技有限公司是一家专注于金融科技解决方案的企业，致力于为客户提供高效、安全的交易系统服务。",
+    "attachments":
+      {
+          "attachmentId":1,
+          "fileName": "certificate_zhongjinkeji.pdf"
+      }
+}

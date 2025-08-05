@@ -59,14 +59,15 @@ class ApprovalWorkflow:
         try:
             with conn.cursor() as cursor:
                 cursor.execute(
-                    "SELECT id, attachment_id FROM t_membership_application WHERE id = %s",
+                    "SELECT id, form_data, attachment_id FROM t_membership_application WHERE id = %s",
                     (application_id,)
                 )
                 result = cursor.fetchone()
                 if result:
                     return {
                         'id': result[0],
-                        'attachment_id': result[1]
+                        'form_data': result[1],
+                        'attachment_id': result[2]
                     }
                 return None
         finally:
@@ -130,11 +131,11 @@ class ApprovalWorkflow:
         else:
             print(f"Error platform: {platform}")
             sys.exit(1)
-    def build_approval_prompt_simple(self, pdf_text: str) -> str:
+    def build_approval_prompt_simple(self, form_data: dict, pdf_text: str) -> str:
         template = f"""
         你是一个专业的中国金融期货交易所的审批员，
         现在有一个外部机构想要申请成为中国金融期货交易所的交易会员，
-        请根据以下审批规则检查申请材料，并按照指定格式输出结果。
+        请根据以下审批规则检查申请表单信息和该机构的公司资格证，并按照指定格式输出结果。
 
         合法代理结算会员列表:
         {self.legal_clearing_participants}
@@ -142,7 +143,10 @@ class ApprovalWorkflow:
         审批规则：
         {self.approval_rules}
 
-        申请材料内容：
+        申请表单信息：
+        {form_data}
+
+        公司资格证：
         {pdf_text}
 
         请严格按照以下JSON格式输出结果，不要添加其他内容：
@@ -181,7 +185,7 @@ class ApprovalWorkflow:
             sys.exit(1)
         print("Process: created llm")
 
-        prompt = self.build_approval_prompt_simple(pdf_text)
+        prompt = self.build_approval_prompt_simple(application["form_data"], pdf_text)
         print(f"Process: built prompt: {prompt};")
         
         result = llm.invoke(prompt)

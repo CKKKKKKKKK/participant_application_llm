@@ -7,7 +7,7 @@ class SiliconFlowLLM(LLM):
     model: str
     api_key: str
     temperature: float = 0.1
-    max_tokens: int = 1000
+    max_tokens: int = 12400
 
     @property
     def _llm_type(self) -> str:
@@ -46,7 +46,7 @@ class SJTUGLM(LLM):
     model: str
     api_key: str
     temperature: float = 0.1
-    max_tokens: int = 1000
+    max_tokens: int = 124000
 
     @property
     def _llm_type(self) -> str:
